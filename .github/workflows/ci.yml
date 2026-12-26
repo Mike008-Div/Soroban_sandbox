@@ -88,6 +88,7 @@ jobs:
           path: examples/contracts/token/target/wasm32-unknown-unknown/release
       - name: Install the Stellar CLI
         run: |
-          cargo install --locked stellar-cli
-          sudo ln -s "$(command -v stellar)" /usr/local/bin/soroban
+          curl -sL https://github.com/stellar/stellar-cli/releases/download/v25.2.0/stellar-cli-25.2.0-x86_64-unknown-linux-gnu.tar.gz | sudo tar xz -C /usr/local/bin stellar
+          sudo ln -s /usr/local/bin/stellar /usr/local/bin/soroban
+          soroban --version
       - run: npm run test:integration
