@@ -12,6 +12,10 @@ function fakeSoroban({ output = "", exitCode = 0 } = {}) {
   const binDir = fs.mkdtempSync(path.join(os.tmpdir(), "soroban-fakebin-"));
   const script = path.join(binDir, "soroban");
   fs.writeFileSync(script, `#!/bin/sh\necho "${output}"\nexit ${exitCode}\n`, { mode: 0o755 });
+  if (process.platform === "win32") {
+    const cmdScript = path.join(binDir, "soroban.cmd");
+    fs.writeFileSync(cmdScript, `@echo off\r\necho ${output}\r\nexit /b ${exitCode}\r\n`);
+  }
   return binDir;
 }
 
