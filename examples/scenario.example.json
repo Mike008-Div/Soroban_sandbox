@@ -1,13 +1,45 @@
 {
   "steps": [
     {
+      "label": "initialize alice with 1000 tokens",
+      "contract": "token",
+      "as": "alice",
+      "method": "init",
+      "args": [
+        {
+          "name": "admin",
+          "value": {
+            "account": "alice"
+          }
+        },
+        {
+          "name": "amount",
+          "value": 1000
+        }
+      ]
+    },
+    {
       "label": "alice transfers 100 to bob",
       "contract": "token",
       "as": "alice",
       "method": "transfer",
       "args": [
-        { "name": "to", "value": "bob" },
-        { "name": "amount", "value": 100 }
+        {
+          "name": "from",
+          "value": {
+            "account": "alice"
+          }
+        },
+        {
+          "name": "to",
+          "value": {
+            "account": "bob"
+          }
+        },
+        {
+          "name": "amount",
+          "value": 100
+        }
       ]
     },
     {
@@ -15,7 +47,14 @@
       "contract": "token",
       "as": "bob",
       "method": "balance",
-      "args": [{ "name": "id", "value": "bob" }],
+      "args": [
+        {
+          "name": "id",
+          "value": {
+            "account": "bob"
+          }
+        }
+      ],
       "expect": "100"
     }
   ]
