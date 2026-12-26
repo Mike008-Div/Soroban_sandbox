@@ -25,7 +25,7 @@ export async function getStatus(cwd = process.cwd()) {
 }
 
 export async function statusCommand(options = {}) {
-  const status = await getStatus();
+  const status = await getStatus(options.cwd);
 
   if (options.json) {
     console.log(JSON.stringify(status, null, 2));
