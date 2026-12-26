@@ -6,7 +6,6 @@ This remains a compact example rather than a standards-compliant production toke
 
 On Windows, Cargo also requires Visual Studio Build Tools with the **Desktop development with C++** workload. Without `link.exe`, the Rust build and test commands cannot compile their dependencies.
 
-It is intentionally a teaching fixture, not a production token: there is no authorization, metadata, allowance, or Stellar `Address` handling. A real token should follow Soroban's token standards and require authorization for state-changing operations.
 
 ## Build and run
 
