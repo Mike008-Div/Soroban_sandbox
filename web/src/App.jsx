@@ -24,6 +24,12 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [retrying, setRetrying] = useState(false);
+  const [theme, setTheme] = useState(() => localStorage.getItem("sandbox-theme") || "dark");
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("sandbox-theme", theme);
+  }, [theme]);
 
   const refresh = useCallback(async (isManualRetry = false) => {
     if (isManualRetry) setRetrying(true);
@@ -61,6 +67,15 @@ export default function App() {
           <h1>Soroban Sandbox</h1>
           <p className="subtitle">Local dev dashboard — accounts, contracts, and scenario runs.</p>
         </div>
+        <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+          <button
+            type="button"
+            className="retry-btn"
+            onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          >
+            {theme === "dark" ? "Light theme" : "Dark theme"}
+          </button>
         {error && (
           <button
             className="retry-btn"
@@ -71,6 +86,7 @@ export default function App() {
             {retrying ? "Retrying..." : "Retry Connection"}
           </button>
         )}
+        </div>
       </header>
 
       {error && (
