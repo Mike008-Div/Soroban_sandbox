@@ -42,6 +42,17 @@ export async function seedCommand(options) {
 
   const accounts = config.accounts;
 
+  // Results are keyed by name, so a duplicate would silently replace the first keypair.
+  const names = accounts.map((acct) => acct.name);
+  const duplicates = [...new Set(names.filter((name, i) => names.indexOf(name) !== i))];
+  if (duplicates.length > 0) {
+    log.error(
+      `Duplicate account name(s) in ${options.config}: ${duplicates.join(", ")}. Give each account a unique "name" and try again.`,
+    );
+    process.exitCode = 1;
+    return;
+  }
+
   const retries = parsePositiveInt(options.retries, 3, "--retries");
   if (retries === undefined) {
     process.exitCode = 1;

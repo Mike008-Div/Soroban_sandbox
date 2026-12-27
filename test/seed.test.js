@@ -103,6 +103,33 @@ test("seedCommand fails cleanly on an invalid config, writing nothing", async ()
   }
 });
 
+test("seedCommand rejects duplicate account names before calling friendbot", async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "soroban-seed-e2e-"));
+  const errorLog = t.mock.method(console, "error", () => {});
+  let fetchCalls = 0;
+  try {
+    setupSandbox(dir);
+    const configPath = path.join(dir, "sandbox.config.json");
+    fs.writeFileSync(configPath, JSON.stringify({ accounts: [{ name: "alice" }, { name: "bob" }, { name: "alice" }] }));
+
+    await withMockedFetch(
+      async () => {
+        fetchCalls++;
+        return { ok: true, status: 200 };
+      },
+      () => seedCommand({ config: configPath, cwd: dir }),
+    );
+
+    assert.equal(fetchCalls, 0);
+    assert.equal(process.exitCode, 1);
+    assert.equal(fs.existsSync(path.join(dir, ".sandbox", "accounts.json")), false);
+    assert.match(errorLog.mock.calls[0].arguments[0], /Duplicate account name\(s\).*: alice\./);
+  } finally {
+    process.exitCode = 0;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("seedCommand fails cleanly when no sandbox is running", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "soroban-seed-e2e-"));
   try {
