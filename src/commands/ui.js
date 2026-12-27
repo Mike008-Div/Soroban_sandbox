@@ -2,7 +2,7 @@ import { createServer } from "../server.js";
 import { registerShutdownHandler } from "../lib/shutdown.js";
 
 export async function uiCommand(options = {}) {
-  const port = options.port || 4545;
+  const port = options.port || process.env.SANDBOX_UI_PORT || 4545;
   const app = createServer();
   const server = app.listen(port, () => {
     console.log(`Dashboard running at http://localhost:${port}`);

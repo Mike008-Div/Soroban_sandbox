@@ -20,7 +20,7 @@ Soroban Sandbox is configured through CLI flags, JSON configuration/scenario fil
 | `run` | `--json` / `-q, --quiet` | `false` | Emit JSON outcome or suppress `[PASS]` lines |
 | `status` | `--json` | `false` | Emit status JSON (secrets are always stripped) |
 | `contracts` | `--json` | `false` | Emit contract list or inspection result as JSON |
-| `ui` | `-p, --port <port>` | `4545` | Port for the Express server and built React dashboard |
+| `ui` | `-p, --port <port>` | `SANDBOX_UI_PORT`, or `4545` | Port for the Express server and built React dashboard. `--port` takes precedence over the `SANDBOX_UI_PORT` environment variable |
 | `logs` | `--no-follow` / `--tail <lines>` | Follow enabled | Print current Docker logs or limit tail lines |
 | `reset` | `--dry-run` | `false` | Show container stop and `.sandbox/` deletion without modifying state |
 

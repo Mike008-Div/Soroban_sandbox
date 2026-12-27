@@ -71,7 +71,7 @@ program
 program
   .command("ui")
   .description("Start the local web dashboard (accounts, contracts, scenario runner)")
-  .option("-p, --port <port>", "port to serve on", "4545")
+  .option("-p, --port <port>", "port to serve on (default: SANDBOX_UI_PORT, or 4545)")
   .action(uiCommand);
 
 program
