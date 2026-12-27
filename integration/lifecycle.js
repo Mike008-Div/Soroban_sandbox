@@ -12,7 +12,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { promises as fs } from "node:fs";
+import { existsSync, promises as fs } from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
@@ -79,17 +79,15 @@ test("full lifecycle: init -> seed -> deploy -> run -> reset", async (t) => {
     assert.ok(!result.stdout.includes("[FAIL]"), `unexpected failure in run output:\n${result.stdout}`);
   });
 
-  await t.test("reset stops the container and clears state", async () => {
+  await t.test("reset stops the container and clears state", () => {
     const result = sandbox(dir, ["reset"]);
     assert.equal(result.code, 0, `reset failed:\n${result.stdout}\n${result.stderr}`);
 
-    const sandboxDirExists = await fs
-      .access(path.join(dir, ".sandbox"))
-      .then(() => true)
-      .catch(() => false);
-    assert.equal(sandboxDirExists, false, ".sandbox/ should be gone after reset");
+    const sandboxDir = path.join(dir, ".sandbox");
+    assert.equal(existsSync(sandboxDir), false, ".sandbox/ should be gone after reset");
 
     const status = sandbox(dir, ["status"]);
     assert.match(status.stdout, /No sandbox is running/);
+    assert.equal(existsSync(sandboxDir), false, ".sandbox/ should remain absent after status");
   });
 });
