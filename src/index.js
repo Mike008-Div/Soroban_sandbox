@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import fs from "node:fs";
 import { Command } from "commander";
 import { initCommand } from "./commands/init.js";
 import { seedCommand } from "./commands/seed.js";
@@ -21,12 +22,16 @@ registerShutdownHandler((signal) => {
   killActiveChildren(signal);
 });
 
+const { version } = JSON.parse(
+  fs.readFileSync(new URL("../package.json", import.meta.url), "utf-8"),
+);
+
 const program = new Command();
 
 program
   .name("sandbox")
   .description("Local testing sandbox for Soroban smart contracts development")
-  .version("0.1.0");
+  .version(version);
 
 program
   .command("init")
