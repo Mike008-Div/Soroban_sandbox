@@ -6,7 +6,7 @@
 - `src/commands/init.js` — `initCommand`, `buildRunArgs`, `parsePositiveInt`, `REMOTE_NETWORKS`
 - `src/commands/status.js` — `getStatus`, `statusCommand`
 - `src/commands/logs.js` — `buildLogsArgs`, `logsCommand`
-- `src/commands/reset.js` — `resetCommand` (`--dry-run` support)
+- `src/commands/reset.js` — `resetCommand` (`--dry-run` and `--json` support)
 - `src/commands/completion.js` — `COMMAND_NAMES`, `generateBashCompletion`, `generateZshCompletion`, `generatePowerShellCompletion`, `completionCommand`
 - `src/lib/logger.js` — `createLogger({ quiet })`
 - `src/lib/shell.js` — `run`, `commandExists`, `killActiveChildren`, `redactArgs`, `redactText`

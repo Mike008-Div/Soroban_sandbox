@@ -23,6 +23,7 @@ Soroban Sandbox is configured through CLI flags, JSON configuration/scenario fil
 | `ui` | `-p, --port <port>` | `4545` | Port for the Express server and built React dashboard |
 | `logs` | `--no-follow` / `--tail <lines>` | Follow enabled | Print current Docker logs or limit tail lines |
 | `reset` | `--dry-run` | `false` | Show container stop and `.sandbox/` deletion without modifying state |
+| `reset` | `--json` | `false` | Emit `{ reset, dryRun, stoppedContainer }`; `stoppedContainer` is `null` when no container was stopped, and with `--dry-run` names the one that would be |
 
 ## Remote Network Endpoints (`src/commands/init.js`)
 

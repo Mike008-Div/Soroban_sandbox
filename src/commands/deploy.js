@@ -4,6 +4,20 @@ import { run } from "../lib/shell.js";
 import { readJson, writeJson, STATE_FILE, ACCOUNTS_FILE, CONTRACTS_FILE } from "../lib/state.js";
 import { createLogger } from "../lib/logger.js";
 
+// Every WebAssembly binary starts with "\0asm".
+const WASM_MAGIC = Buffer.from([0x00, 0x61, 0x73, 0x6d]);
+
+function hasWasmHeader(file) {
+  const header = Buffer.alloc(WASM_MAGIC.length);
+  const fd = fs.openSync(file, "r");
+  try {
+    const bytesRead = fs.readSync(fd, header, 0, header.length, 0);
+    return bytesRead === header.length && header.equals(WASM_MAGIC);
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
 export function validateWasmPath(wasmPath) {
   if (!wasmPath || typeof wasmPath !== "string") {
     return { valid: false, error: "A path to a .wasm file is required." };
@@ -29,6 +43,19 @@ export function validateWasmPath(wasmPath) {
     return {
       valid: false,
       error: `Specified path "${wasmPath}" is not a file.`,
+    };
+  }
+
+  let isWasm;
+  try {
+    isWasm = hasWasmHeader(resolved);
+  } catch (err) {
+    return { valid: false, error: `Could not read "${wasmPath}": ${err.message}` };
+  }
+  if (!isWasm) {
+    return {
+      valid: false,
+      error: `"${wasmPath}" is not a WebAssembly binary (missing the \\0asm header). Rebuild the contract and try again.`,
     };
   }
 

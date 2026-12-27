@@ -112,6 +112,33 @@ test("deployCommand --json prints a structured success result and nothing else",
   }
 });
 
+test("deployCommand rejects a file without the WASM header before calling the CLI", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "soroban-deploy-test-"));
+  const logs = [];
+  const original = console.log;
+  console.log = (msg) => logs.push(msg);
+  try {
+    setupSandbox(dir);
+    const wasmPath = path.join(dir, "contract.wasm");
+    fs.writeFileSync(wasmPath, "not wasm");
+
+    // The fake CLI would succeed, so a recorded contract would mean it was called.
+    await withFakeSoroban({ output: VALID_CONTRACT_ID }, () =>
+      deployCommand(wasmPath, { as: "alice", cwd: dir, json: true }),
+    );
+
+    const result = JSON.parse(logs[0]);
+    assert.equal(result.success, false);
+    assert.match(result.error, /not a WebAssembly binary/);
+    assert.equal(fs.existsSync(path.join(dir, ".sandbox", "contracts.json")), false);
+    assert.equal(process.exitCode, 1);
+  } finally {
+    console.log = original;
+    process.exitCode = 0;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("deployCommand fails cleanly when no sandbox is running", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "soroban-deploy-test-"));
   try {

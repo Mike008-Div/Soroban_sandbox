@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { validateConfig, validateScenario } from "../src/lib/validate.js";
+import { formatAjvErrors, validateConfig, validateScenario } from "../src/lib/validate.js";
 
 test("validateConfig accepts a well-formed config", () => {
   const result = validateConfig({ accounts: [{ name: "alice" }, { name: "bob", startingBalance: 5000 }] });
@@ -70,6 +70,36 @@ test("validateScenario rejects an arg value that's neither a scalar nor an {acco
     steps: [{ contract: "token", as: "alice", method: "f", args: [{ name: "x", value: { nested: true } }] }],
   });
   assert.equal(result.valid, false);
+});
+
+test("validation errors name the root, the step index and the field", () => {
+  assert.deepEqual(validateScenario({}).errors, [
+    "(root) must have required property 'steps' (missingProperty: steps)",
+  ]);
+  assert.deepEqual(validateScenario({ steps: [], extra: 1 }).errors, [
+    "(root) must NOT have additional properties (additionalProperty: extra)",
+    "steps must NOT have fewer than 1 items (limit: 1)",
+  ]);
+
+  const step = { contract: "token", as: "alice", method: "balance" };
+  assert.deepEqual(
+    validateScenario({
+      steps: [step, { contract: "token", method: "balance" }, { ...step, expect: {}, args: [{ name: "id", value: 1 }, { value: 1 }] }],
+    }).errors,
+    [
+      "steps[1] must have required property 'as' (missingProperty: as)",
+      "steps[2].args[1] must have required property 'name' (missingProperty: name)",
+      "steps[2].expect must be string,number,boolean (type: string | number | boolean)",
+    ],
+  );
+  assert.deepEqual(validateConfig({}).errors, [
+    "(root) must have required property 'accounts' (missingProperty: accounts)",
+  ]);
+});
+
+test("formatAjvErrors copes with missing errors and params", () => {
+  assert.deepEqual(formatAjvErrors(null), []);
+  assert.deepEqual(formatAjvErrors([{ instancePath: "", message: "is invalid" }]), ["(root) is invalid"]);
 });
 
 test("the repo's example config and scenario files are both schema-valid", () => {

@@ -10,7 +10,7 @@
 
 ## Key Behaviors
 
-- **Schema validation**: `Ajv({ allErrors: true, allowUnionTypes: true })` validates configs and scenarios before any network or CLI invocation.
+- **Schema validation**: `Ajv({ allErrors: true, allowUnionTypes: true })` validates configs and scenarios before any network or CLI invocation. `formatAjvErrors` prints each error with its field path and parameters, such as `steps[0] must have required property 'as' (missingProperty: as)`, and uses `(root)` for top-level errors.
 - **Preflight reference checks**: `validateScenarioReferences` scans every step before executing step 1, reporting all unknown `contract` aliases, unknown `as` accounts, and unknown `{ "account": "<name>" }` argument references at once.
 - **Invocation & assertions**: Each step resolves `{ account }` values to the seeded `publicKey`, invokes `soroban contract invoke --id ... --source <secret> --rpc-url ... --network-passphrase ... -- <method> [--arg value]`, and checks `expect` using `matchesExpectation` (which unwraps JSON-quoted return values such as `"100"`).
 - **CI exit code**: `runCommand` sets `process.exitCode = 1` if any step fails or throws.

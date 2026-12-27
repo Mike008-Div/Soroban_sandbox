@@ -92,6 +92,12 @@ h1 {
   color: #9aa0a6;
 }
 
+.meta {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
 .empty {
   color: #6b7079;
   font-size: 13px;

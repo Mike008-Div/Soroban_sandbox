@@ -91,6 +91,7 @@ program
   .command("reset")
   .description("Tear down and restart a clean sandbox")
   .option("--dry-run", "print what would be done without changing anything")
+  .option("--json", "print a single machine-readable JSON result instead of formatted output")
   .action(resetCommand);
 
 program
