@@ -4,6 +4,9 @@ import AccountsPanel from "./components/AccountsPanel.jsx";
 import ContractsPanel from "./components/ContractsPanel.jsx";
 import ScenarioRunner from "./components/ScenarioRunner.jsx";
 
+// How often the dashboard polls the API on its own.
+const POLL_INTERVAL_MS = 4000;
+
 async function getJson(url) {
   const res = await fetch(url);
   if (!res.ok) {
@@ -61,7 +64,7 @@ export default function App() {
 
   useEffect(() => {
     refresh();
-    const interval = setInterval(() => refresh(false), 4000);
+    const interval = setInterval(() => refresh(false), POLL_INTERVAL_MS);
     return () => clearInterval(interval);
   }, [refresh]);
 
@@ -90,6 +93,7 @@ export default function App() {
             className="retry-btn"
             onClick={() => refresh(true)}
             disabled={retrying}
+            title={`Also refreshes on its own every ${POLL_INTERVAL_MS / 1000} seconds`}
             aria-label="Refresh status, accounts and contracts now"
           >
             {retrying ? "Refreshing..." : "Refresh"}
