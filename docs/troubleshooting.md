@@ -39,3 +39,7 @@
 npm run dashboard:build
 node src/index.js ui
 ```
+
+## Dashboard data looks stale
+
+The status panel's **Last updated** time changes on every successful poll (every 4 seconds). If it shows **Last successful update** and stops moving, the dashboard can't reach `sandbox ui`: check the server is still running, then use **Retry Connection**. Click **Refresh** to fetch immediately without waiting for the next poll.
