@@ -83,9 +83,10 @@ export default function App() {
             type="button"
             className="retry-btn"
             onClick={() => refresh(true)}
+            disabled={retrying}
             aria-label="Refresh status, accounts and contracts now"
           >
-            Refresh
+            {retrying ? "Refreshing..." : "Refresh"}
           </button>
         )}
         {error && (
