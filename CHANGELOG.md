@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Contributor tooling: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md`, `.devcontainer/devcontainer.json`.
 - Documentation suite under `docs/` covering installation, configuration, architecture, troubleshooting, and per-module references, validated via `scripts/check-doc-links.mjs`.
 - `sandbox run` shows how long each step took, and `--json` results include `durationMs` (#76).
+- Dashboard **Refresh** button that fetches status, accounts and contracts immediately, and a last-updated time in the status panel that changes on each successful poll.
 - CI hardening: `lint`, `dashboard` build, Rust `fmt`/`clippy`, `docs.yml`, `security.yml` (`npm audit`, `cargo-audit`, CodeQL), `dependabot.yml`, and `malware-guard.yml` for PR supply-chain protection.
 - Scoped Stellar Wave issue catalog in `ISSUES.md` synced with GitHub issues.
 - `sandbox completion fish` prints a fish completion script (#45).
