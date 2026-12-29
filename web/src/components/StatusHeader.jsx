@@ -1,8 +1,8 @@
-function LastUpdated({ at }) {
+function LastUpdated({ at, stale = false }) {
   if (!at) return null;
   return (
     <div className="row">
-      <span>Last updated</span>
+      <span>{stale ? "Last successful update" : "Last updated"}</span>
       <time className="mono" dateTime={at.toISOString()} title={at.toISOString()}>
         {at.toLocaleTimeString()}
       </time>
@@ -31,6 +31,7 @@ export default function StatusHeader({ status, loading, error, lastUpdated }) {
             <span className="badge stopped">unavailable</span>
           </div>
           <p className="empty">Cannot determine node status while API is unreachable.</p>
+          <LastUpdated at={lastUpdated} stale />
         </>
       ) : running ? (
         <>
