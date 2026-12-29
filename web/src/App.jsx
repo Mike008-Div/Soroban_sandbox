@@ -78,6 +78,16 @@ export default function App() {
           >
             {theme === "dark" ? "Light theme" : "Dark theme"}
           </button>
+        {!error && (
+          <button
+            type="button"
+            className="retry-btn"
+            onClick={() => refresh(true)}
+            aria-label="Refresh status, accounts and contracts now"
+          >
+            Refresh
+          </button>
+        )}
         {error && (
           <button
             className="retry-btn"
