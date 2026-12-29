@@ -106,7 +106,7 @@ export default function App() {
       )}
 
       <main id="main-content">
-        <StatusHeader status={status} loading={loading && !status} error={error} />
+        <StatusHeader status={status} loading={loading && !status} error={error} lastUpdated={lastUpdated} />
         <AccountsPanel accounts={accounts} loading={loading && Object.keys(accounts).length === 0} />
         <ContractsPanel contracts={contracts} loading={loading && Object.keys(contracts).length === 0} />
         <ScenarioRunner />

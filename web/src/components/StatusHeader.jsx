@@ -1,4 +1,16 @@
-export default function StatusHeader({ status, loading, error }) {
+function LastUpdated({ at }) {
+  if (!at) return null;
+  return (
+    <div className="row">
+      <span>Last updated</span>
+      <time className="mono" dateTime={at.toISOString()} title={at.toISOString()}>
+        {at.toLocaleTimeString()}
+      </time>
+    </div>
+  );
+}
+
+export default function StatusHeader({ status, loading, error, lastUpdated }) {
   if (loading) {
     return (
       <div className="panel">
@@ -38,6 +50,7 @@ export default function StatusHeader({ status, loading, error }) {
             <span>Started</span>
             <span className="mono">{status.startedAt}</span>
           </div>
+          <LastUpdated at={lastUpdated} />
         </>
       ) : (
         <>
@@ -46,6 +59,7 @@ export default function StatusHeader({ status, loading, error }) {
             <span className="badge stopped">not running</span>
           </div>
           <p className="empty">Run <code>sandbox init</code> in your terminal to start a local node.</p>
+          <LastUpdated at={lastUpdated} />
         </>
       )}
     </section>
