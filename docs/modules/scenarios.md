@@ -14,6 +14,8 @@
 - **Preflight reference checks**: `validateScenarioReferences` scans every step before executing step 1, reporting all unknown `contract` aliases, unknown `as` accounts, and unknown `{ "account": "<name>" }` argument references at once.
 - **Invocation & assertions**: Each step resolves `{ account }` values to the seeded `publicKey`, invokes `soroban contract invoke --id ... --source <secret> --rpc-url ... --network-passphrase ... -- <method> [--arg value]`, and checks `expect` using `matchesExpectation` (which unwraps JSON-quoted return values such as `"100"`).
 - **Step timing**: each result has a numeric `durationMs`, the time its `soroban contract invoke` took. `sandbox run` prints it next to the step, and `--json` includes it.
+
+- **Invocation & assertions**: Each step resolves `{ account }` values to the seeded `publicKey`, invokes `soroban contract invoke --id ... --source <secret> --rpc-url ... --network-passphrase ... -- <method> [--arg value]`, and checks `expect` using `matchesExpectation` (which unwraps JSON-quoted return values such as `"100"`). `false`, `0` and negative numbers are compared like any other value (`expect: false` matches `false`, `expect: 0` matches `0`, and `"1"` does not match `0`), and integers are compared exactly, so u64 and i128 results above 2^53 match their own value.
 - **CI exit code**: `runCommand` sets `process.exitCode = 1` if any step fails or throws.
 
 ## Testing

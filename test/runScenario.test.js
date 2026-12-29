@@ -113,3 +113,48 @@ test(
     }
   }
 );
+
+test("matchesExpectation matches boolean expectations, including false", () => {
+  assert.equal(matchesExpectation("false", false), true);
+  assert.equal(matchesExpectation("true", true), true);
+  assert.equal(matchesExpectation("true", false), false);
+  assert.equal(matchesExpectation("false", true), false);
+});
+
+test("matchesExpectation matches a numeric 0 expectation", () => {
+  assert.equal(matchesExpectation("0", 0), true);
+  assert.equal(matchesExpectation('"0"', 0), true);
+  assert.equal(matchesExpectation("0", "0"), true);
+});
+
+test("matchesExpectation does not treat 0, false and other values as equal", () => {
+  assert.equal(matchesExpectation("1", 0), false);
+  assert.equal(matchesExpectation("0", 1), false);
+  assert.equal(matchesExpectation("0", false), false);
+  assert.equal(matchesExpectation("false", 0), false);
+  assert.equal(matchesExpectation('""', 0), false);
+});
+
+test("matchesExpectation matches negative numbers by sign", () => {
+  assert.equal(matchesExpectation("-5", -5), true);
+  assert.equal(matchesExpectation('"-5"', "-5"), true);
+  assert.equal(matchesExpectation("-5", 5), false);
+  assert.equal(matchesExpectation("5", -5), false);
+});
+
+test("matchesExpectation compares large unquoted integers without losing precision", () => {
+  // Above 2^53: JSON.parse alone would round both to 12345678901234567000.
+  assert.equal(matchesExpectation("12345678901234567890", "12345678901234567890"), true);
+  assert.equal(matchesExpectation("12345678901234567890", "12345678901234567891"), false);
+  assert.equal(matchesExpectation("-170141183460469231731687303715884105728", "-170141183460469231731687303715884105728"), true);
+});
+
+test("matchesExpectation still matches quoted large integers and -0", () => {
+  assert.equal(matchesExpectation('"12345678901234567890"', "12345678901234567890"), true);
+  assert.equal(matchesExpectation("-0", 0), true);
+});
+
+test("matchesExpectation matches a null expectation against void output", () => {
+  assert.equal(matchesExpectation("null", null), true);
+  assert.equal(matchesExpectation("0", null), false);
+});

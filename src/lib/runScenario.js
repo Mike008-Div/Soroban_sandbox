@@ -41,6 +41,10 @@ export function validateScenarioReferences(steps, accounts, contracts) {
  * literal `actual !== String(expect)` never matches even when the value is
  * right. Unwraps one layer of JSON encoding before comparing, falling back
  * to a plain string compare for output that isn't JSON at all.
+ *
+ * Falsy expectations are compared like any other value: `false` matches
+ * `false`, `0` matches `0` (and `-0`), and neither matches the other. Integers
+ * are compared exactly, so u64/i128 values above 2^53 work.
  */
 export function matchesExpectation(actual, expect) {
   let normalized = actual;
@@ -48,6 +52,13 @@ export function matchesExpectation(actual, expect) {
     normalized = JSON.parse(actual);
   } catch {
     // Not JSON-encoded; compare the raw string as-is.
+  }
+  // JSON.parse turns a bare integer into a double, so u64/i128 values above
+  // 2^53 would lose digits and stop matching themselves. Compare integers
+  // exactly as text instead.
+  const integer = /^-?\d+$/;
+  if (typeof normalized === "number" && integer.test(actual.trim()) && integer.test(String(expect).trim())) {
+    return BigInt(actual.trim()) === BigInt(String(expect).trim());
   }
   return String(normalized) === String(expect);
 }

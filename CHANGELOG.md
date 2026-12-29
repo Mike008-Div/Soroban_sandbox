@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 - Dashboard Run button is disabled for a blank scenario path, and `POST /api/run` trims `scenarioPath` and returns `400` when it is blank (#88).
+- Scenario `expect` matches unquoted integers above 2^53 (u64/i128 results) exactly instead of rounding them, and `false`, `0` and negative expectations are covered by tests (#74).
 
 ## [0.1.0] - 2026-10-22
 
