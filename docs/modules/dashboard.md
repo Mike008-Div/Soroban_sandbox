@@ -4,12 +4,16 @@
 
 - `src/commands/ui.js` — `uiCommand` (starts Express server and registers shutdown cleanup)
 - `src/server.js` — `createServer()` HTTP API + static serving of `web/dist/`
-- `web/src/App.jsx` — Polling coordinator (`GET /api/status`, `/api/accounts`, `/api/contracts` every 4s) and retry UI
-- `web/src/components/StatusHeader.jsx` — Running/stopped badge, RPC URL, passphrase, timestamp
+- `web/src/App.jsx` — Polling coordinator (`GET /api/status`, `/api/accounts`, `/api/contracts` every 4s, `POLL_INTERVAL_MS`), the manual Refresh button, and retry UI
+- `web/src/components/StatusHeader.jsx` — Running/stopped badge, RPC URL, passphrase, start time, and the last-updated time of the latest successful poll
 - `web/src/components/AccountsPanel.jsx` — Seeded account names and public keys
 - `web/src/components/ContractsPanel.jsx` — Deployed contract aliases and `C...` IDs
 - `web/src/components/ScenarioRunner.jsx` — Interactive form posting `{ scenarioPath }` to `POST /api/run`
 - `web/src/index.css`, `web/vite.config.js`
+
+## Refreshing
+
+The dashboard polls every 4 seconds. **Refresh** in the header calls `refresh(true)`, which fetches all three routes immediately and is disabled until they answer. A poll that lands while a fetch is still running is skipped, so responses can't arrive out of order. The status panel shows **Last updated** after each successful fetch; while the API is unreachable it shows **Last successful update** instead, so you can tell how stale the panels are.
 
 ## API Routes (`src/server.js`)
 
