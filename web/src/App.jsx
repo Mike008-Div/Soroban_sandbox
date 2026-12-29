@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import StatusHeader from "./components/StatusHeader.jsx";
 import AccountsPanel from "./components/AccountsPanel.jsx";
 import ContractsPanel from "./components/ContractsPanel.jsx";
@@ -25,6 +25,7 @@ export default function App() {
   const [error, setError] = useState(null);
   const [retrying, setRetrying] = useState(false);
   const [lastUpdated, setLastUpdated] = useState(null);
+  const inFlight = useRef(false);
   const [theme, setTheme] = useState(() => localStorage.getItem("sandbox-theme") || "dark");
 
   useEffect(() => {
@@ -33,6 +34,10 @@ export default function App() {
   }, [theme]);
 
   const refresh = useCallback(async (isManualRetry = false) => {
+    // Skip a poll that lands while a fetch is still running (for example right
+    // after a manual Refresh), so responses can't arrive out of order.
+    if (inFlight.current && !isManualRetry) return;
+    inFlight.current = true;
     if (isManualRetry) setRetrying(true);
     try {
       const [s, a, c] = await Promise.all([
@@ -49,6 +54,7 @@ export default function App() {
       setError(err.message || "Failed to connect to Sandbox API");
     } finally {
       setLoading(false);
+      inFlight.current = false;
       if (isManualRetry) setRetrying(false);
     }
   }, []);
