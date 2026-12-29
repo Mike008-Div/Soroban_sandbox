@@ -24,6 +24,7 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [retrying, setRetrying] = useState(false);
+  const [lastUpdated, setLastUpdated] = useState(null);
   const [theme, setTheme] = useState(() => localStorage.getItem("sandbox-theme") || "dark");
 
   useEffect(() => {
@@ -43,6 +44,7 @@ export default function App() {
       setAccounts(a || {});
       setContracts(c || {});
       setError(null);
+      setLastUpdated(new Date());
     } catch (err) {
       setError(err.message || "Failed to connect to Sandbox API");
     } finally {
